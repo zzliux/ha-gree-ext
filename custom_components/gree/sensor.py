@@ -209,12 +209,17 @@ class GreeExtraSensor(GreeEntity, SensorEntity):
     @override
     def available(self) -> bool:
         """Only available when the column is present in the device reply."""
+        if self.entity_description.key == "hid":
+            # greeclimate pops hid out of raw_properties into device.hid
+            return super().available and getattr(self.coordinator.device, "hid", None) is not None
         return super().available and self.entity_description.key in (self.coordinator.data or {})
 
     @property
     @override
     def native_value(self) -> int | float | str | None:
         """Return the raw column value."""
+        if self.entity_description.key == "hid":
+            return getattr(self.coordinator.device, "hid", None)
         value = (self.coordinator.data or {}).get(self.entity_description.key)
         if isinstance(value, bool):
             return int(value)
