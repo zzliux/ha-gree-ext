@@ -154,6 +154,13 @@ rssi hid time host ver vender MidType
 - 若设备型号 MID 不同：`EXTRA_STATUS_COLUMNS` 中不支持的列会被设备忽略，
   返回里没有的列对应实体显示为不可用；不会影响官方原有功能
 
+## 已知限制（实测）
+
+- `Defrost` 字段**不反映真实的化霜状态**：2026-12-22 两次面板显示化霜期间（并 140 个可读字段全量采样），
+  `Defrost` 始终为 0，其它字段也全部不变。因此 `binary_sensor.化霜中` 在这台机器上永远是 off，
+  默认建议在实体注册表里禁用（`disabled_by: user`）。
+- 自动化的“化霜播报”因此只能在云端接口层面可能实现，本地 UDP 协议做不到。
+
 ## License
 
 Apache-2.0。原始 `gree` 集成代码来自
