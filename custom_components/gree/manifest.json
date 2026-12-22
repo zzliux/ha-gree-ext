@@ -1,0 +1,52 @@
+{
+  "domain": "gree",
+  "name": "Gree Climate (Extended)",
+  "categories": [
+    "climate.heat_pumps_air_conditioning"
+  ],
+  "codeowners": [
+    "@cmroche"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
+  "dependencies": [
+    "network"
+  ],
+  "dhcp": [
+    {
+      "macaddress": "0447CA*"
+    },
+    {
+      "macaddress": "502CC6*"
+    },
+    {
+      "macaddress": "580D0D*"
+    },
+    {
+      "macaddress": "7CB8E6*"
+    },
+    {
+      "macaddress": "9424B8*"
+    },
+    {
+      "macaddress": "C03937*"
+    },
+    {
+      "macaddress": "F4911E*"
+    }
+  ],
+  "documentation": "https://github.com/zzliux/ha-gree-ext",
+  "iot_class": "local_polling",
+  "loggers": [
+    "greeclimate"
+  ],
+  "quality_scale": "bronze",
+  "requirements": [
+    "greeclimate==4.3.1"
+  ],
+  "single_config_entry": true,
+  "version": "0.1.0",
+  "issue_tracker": "https://github.com/zzliux/ha-gree-ext/issues"
+}

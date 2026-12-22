@@ -1,0 +1,8 @@
+ha-gree-ext
+Copyright 2026 zzliux
+
+This repository contains a modified copy of the Gree Climate integration from
+Home Assistant Core (https://github.com/home-assistant/core), tag 2026.12.2,
+path homeassistant/components/gree/, licensed under the Apache License 2.0.
+
+Modifications and additions are described in README.md.
